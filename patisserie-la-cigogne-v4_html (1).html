@@ -1,0 +1,1992 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Patisserie La Cigogne | Authentic French Bakery & Café — Toronto</title>
+  <meta name="description" content="Patisserie La Cigogne — Authentic French pastries, crêpes, quiches, and café in Toronto. Dine-in, takeout & delivery. 1419 Danforth Ave."/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root {
+      --cream: #faf6f0;
+      --warm-white: #fffdf9;
+      --beige: #f0e8d8;
+      --sand: #e8d9c0;
+      --tan: #c9a97a;
+      --brown: #8b5e3c;
+      --dark-brown: #4a2e1a;
+      --espresso: #2c1a0e;
+      --gold: #c9a14a;
+      --rose: #d4a0a0;
+      --sage: #8a9e8c;
+      --text: #3a2a1a;
+      --text-light: #7a6a5a;
+      --heading-font: 'Cormorant Garamond', serif;
+      --body-font: 'Jost', sans-serif;
+      --transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+      --shadow-sm: 0 2px 12px rgba(74,46,26,0.08);
+      --shadow-md: 0 8px 32px rgba(74,46,26,0.12);
+      --shadow-lg: 0 20px 60px rgba(74,46,26,0.15);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--body-font);
+      background: var(--warm-white);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── TYPOGRAPHY ── */
+    h1,h2,h3,h4,h5 { font-family: var(--heading-font); font-weight: 600; line-height: 1.15; }
+    h1 { font-size: clamp(2.8rem, 6vw, 5rem); }
+    h2 { font-size: clamp(2rem, 4vw, 3rem); }
+    h3 { font-size: clamp(1.4rem, 2.5vw, 1.9rem); }
+    p { line-height: 1.8; color: var(--text-light); font-weight: 300; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── UTILITY ── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+    .section-label {
+      font-family: var(--body-font);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--tan);
+      display: block;
+      margin-bottom: 0.75rem;
+    }
+    .divider {
+      width: 60px; height: 2px;
+      background: linear-gradient(90deg, var(--tan), var(--gold));
+      margin: 1.5rem auto;
+    }
+    .divider.left { margin-left: 0; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 2rem;
+      border-radius: 50px;
+      font-family: var(--body-font);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+    }
+    .btn-primary {
+      background: var(--dark-brown);
+      color: var(--cream);
+    }
+    .btn-primary:hover {
+      background: var(--espresso);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(44,26,14,0.3);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--dark-brown);
+      border: 1.5px solid var(--dark-brown);
+    }
+    .btn-outline:hover {
+      background: var(--dark-brown);
+      color: var(--cream);
+      transform: translateY(-2px);
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--tan), var(--gold));
+      color: white;
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(201,161,74,0.4);
+    }
+
+    /* ── NAV ── */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 1.2rem 0;
+      transition: var(--transition);
+    }
+    #navbar.scrolled {
+      background: rgba(255,253,249,0.97);
+      backdrop-filter: blur(20px);
+      padding: 0.8rem 0;
+      box-shadow: var(--shadow-sm);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+    .nav-logo .logo-main {
+      font-family: var(--heading-font);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--dark-brown);
+      font-style: italic;
+    }
+    .nav-logo .logo-sub {
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--tan);
+      font-weight: 500;
+    }
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .nav-links a {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text);
+      position: relative;
+      padding-bottom: 3px;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 1.5px;
+      background: var(--tan);
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links a:hover { color: var(--brown); }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 5px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--dark-brown);
+      transition: var(--transition);
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: var(--espresso);
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(44,26,14,0.82) 0%, rgba(74,46,26,0.6) 50%, rgba(44,26,14,0.75) 100%),
+        url('https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=1600&q=80') center/cover no-repeat;
+      animation: heroZoom 12s ease-in-out infinite alternate;
+    }
+    @keyframes heroZoom {
+      from { transform: scale(1); }
+      to { transform: scale(1.05); }
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(201,169,122,0.2);
+      border: 1px solid rgba(201,169,122,0.5);
+      color: var(--sand);
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .hero-title {
+      color: var(--cream);
+      text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+      margin-bottom: 1.5rem;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--sand);
+    }
+    .hero-desc {
+      color: rgba(250,246,240,0.8);
+      font-size: 1.05rem;
+      margin-bottom: 2.5rem;
+      max-width: 480px;
+      font-weight: 300;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .hero-stats {
+      position: absolute;
+      bottom: 3rem;
+      right: 0;
+      z-index: 2;
+      display: flex;
+      gap: 2px;
+    }
+    .hero-stat {
+      background: rgba(255,253,249,0.08);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,253,249,0.15);
+      padding: 1.2rem 1.8rem;
+      text-align: center;
+    }
+    .hero-stat .stat-num {
+      font-family: var(--heading-font);
+      font-size: 2rem;
+      color: var(--cream);
+      font-weight: 700;
+      display: block;
+    }
+    .hero-stat .stat-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--sand);
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: rgba(250,246,240,0.5);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+    .scroll-line {
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, rgba(250,246,240,0.5), transparent);
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+    @keyframes scrollLine {
+      0%,100% { opacity: 0.3; transform: scaleY(1); }
+      50% { opacity: 0.8; transform: scaleY(1.2); }
+    }
+
+    /* ── MARQUEE ── */
+    .marquee-section {
+      background: var(--dark-brown);
+      padding: 1rem 0;
+      overflow: hidden;
+    }
+    .marquee-track {
+      display: flex;
+      gap: 3rem;
+      animation: marquee 20s linear infinite;
+      white-space: nowrap;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    .marquee-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--sand);
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+    .marquee-item i { color: var(--tan); font-size: 0.7rem; }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 6rem 0; }
+
+    /* ── ABOUT PREVIEW ── */
+    #about-preview {
+      background: var(--cream);
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .about-images {
+      position: relative;
+      height: 500px;
+    }
+    .about-img-main {
+      position: absolute;
+      top: 0; left: 0;
+      width: 72%; height: 75%;
+      border-radius: 4px;
+      object-fit: cover;
+      box-shadow: var(--shadow-lg);
+    }
+    .about-img-sec {
+      position: absolute;
+      bottom: 0; right: 0;
+      width: 58%; height: 55%;
+      border-radius: 4px;
+      object-fit: cover;
+      box-shadow: var(--shadow-md);
+      border: 6px solid var(--warm-white);
+    }
+    .about-badge-float {
+      position: absolute;
+      top: 50%; left: 68%;
+      transform: translate(-50%,-50%);
+      background: var(--dark-brown);
+      color: var(--cream);
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--heading-font);
+      z-index: 3;
+      box-shadow: var(--shadow-md);
+    }
+    .about-badge-float span:first-child {
+      font-size: 1.8rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .about-badge-float span:last-child {
+      font-size: 0.55rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.7;
+      text-align: center;
+    }
+    .about-text h2 { color: var(--dark-brown); margin-bottom: 1.5rem; }
+    .about-text p { margin-bottom: 1.5rem; }
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .feature-icon {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: var(--beige);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--tan);
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    /* ── FEATURED ITEMS ── */
+    #featured {
+      background: var(--warm-white);
+    }
+    .featured-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+    .featured-header h2 { color: var(--dark-brown); }
+    .featured-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 0.5rem 1.4rem;
+      border-radius: 50px;
+      border: 1.5px solid var(--sand);
+      background: transparent;
+      color: var(--text-light);
+      font-family: var(--body-font);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--dark-brown);
+      color: var(--cream);
+      border-color: var(--dark-brown);
+    }
+    .items-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    .item-card {
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      position: relative;
+    }
+    .item-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+    }
+    .item-card-img {
+      width: 100%; height: 220px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .item-card:hover .item-card-img { transform: scale(1.05); }
+    .item-img-wrap { overflow: hidden; position: relative; }
+    .item-badge {
+      position: absolute;
+      top: 1rem; left: 1rem;
+      background: var(--gold);
+      color: white;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      border-radius: 50px;
+    }
+    .item-body {
+      padding: 1.5rem;
+    }
+    .item-cat {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--tan);
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+    .item-name {
+      font-family: var(--heading-font);
+      font-size: 1.3rem;
+      color: var(--dark-brown);
+      margin-bottom: 0.5rem;
+    }
+    .item-desc {
+      font-size: 0.82rem;
+      color: var(--text-light);
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+    .item-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .item-price {
+      font-family: var(--heading-font);
+      font-size: 1.3rem;
+      color: var(--brown);
+      font-weight: 600;
+    }
+    .item-add {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: var(--beige);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--dark-brown);
+      font-size: 1.1rem;
+      transition: var(--transition);
+    }
+    .item-add:hover {
+      background: var(--dark-brown);
+      color: var(--cream);
+      transform: rotate(90deg);
+    }
+
+    /* ── MENU ── */
+    #menu {
+      background: var(--cream);
+    }
+    .menu-header { text-align: center; margin-bottom: 4rem; }
+    .menu-header h2 { color: var(--dark-brown); }
+    .menu-category { margin-bottom: 3.5rem; }
+    .menu-category-title {
+      font-family: var(--heading-font);
+      font-size: 1.6rem;
+      color: var(--dark-brown);
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--sand);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .menu-category-title i { color: var(--tan); font-size: 1.1rem; }
+    .menu-items-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1rem;
+    }
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      padding: 1.2rem;
+      background: white;
+      border-radius: 6px;
+      transition: var(--transition);
+      border-left: 3px solid transparent;
+    }
+    .menu-item:hover {
+      border-left-color: var(--tan);
+      box-shadow: var(--shadow-sm);
+    }
+    .menu-item-info { flex: 1; }
+    .menu-item-name {
+      font-family: var(--heading-font);
+      font-size: 1.05rem;
+      color: var(--dark-brown);
+      margin-bottom: 0.25rem;
+    }
+    .menu-item-name .bestseller {
+      font-family: var(--body-font);
+      font-size: 0.6rem;
+      background: var(--gold);
+      color: white;
+      padding: 0.15rem 0.5rem;
+      border-radius: 50px;
+      margin-left: 0.5rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .menu-item-desc {
+      font-size: 0.78rem;
+      color: var(--text-light);
+      line-height: 1.5;
+    }
+    .menu-item-price {
+      font-family: var(--heading-font);
+      font-size: 1.15rem;
+      color: var(--brown);
+      font-weight: 600;
+      white-space: nowrap;
+      margin-left: 1rem;
+    }
+
+    /* ── GALLERY ── */
+    #gallery {
+      background: var(--dark-brown);
+      padding: 5rem 0;
+    }
+    .gallery-header { text-align: center; margin-bottom: 3rem; }
+    .gallery-header h2 { color: var(--cream); }
+    .gallery-header .section-label { color: var(--tan); }
+    .gallery-header p { color: var(--sand); opacity: 0.8; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: auto;
+      gap: 8px;
+    }
+    .gallery-item {
+      overflow: hidden;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .gallery-item.tall { grid-row: span 2; }
+    .gallery-item.wide { grid-column: span 2; }
+    .gallery-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+      display: block;
+      min-height: 200px;
+    }
+    .gallery-item:hover img { transform: scale(1.08); }
+
+    /* ── TESTIMONIALS ── */
+    #reviews {
+      background: var(--warm-white);
+    }
+    .reviews-header { text-align: center; margin-bottom: 1rem; }
+    .reviews-header h2 { color: var(--dark-brown); }
+    .rating-display {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      margin: 1.5rem 0 3rem;
+    }
+    .stars { color: var(--gold); font-size: 1.3rem; letter-spacing: 0.1rem; }
+    .rating-text {
+      font-family: var(--heading-font);
+      font-size: 1.8rem;
+      color: var(--dark-brown);
+      font-weight: 700;
+    }
+    .rating-count { color: var(--text-light); font-size: 0.85rem; }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+    .review-card {
+      background: white;
+      border-radius: 8px;
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      transition: var(--transition);
+    }
+    .review-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+    .review-card::before {
+      content: '\201C';
+      font-family: var(--heading-font);
+      font-size: 5rem;
+      color: var(--beige);
+      position: absolute;
+      top: -0.5rem;
+      left: 1.5rem;
+      line-height: 1;
+    }
+    .review-stars { color: var(--gold); font-size: 0.85rem; margin-bottom: 1rem; }
+    .review-text {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: var(--text-light);
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+    .reviewer {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .reviewer-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--beige);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--heading-font);
+      font-size: 1.1rem;
+      color: var(--brown);
+      font-weight: 700;
+    }
+    .reviewer-name {
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+    .reviewer-date {
+      font-size: 0.75rem;
+      color: var(--text-light);
+    }
+
+
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--cream);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .contact-info h2 { color: var(--dark-brown); margin-bottom: 2rem; }
+    .contact-detail {
+      display: flex;
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+      align-items: flex-start;
+    }
+    .contact-icon {
+      width: 44px; height: 44px;
+      background: var(--beige);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--tan);
+      font-size: 1rem;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+    .contact-detail-text { flex: 1; }
+    .contact-detail-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--tan);
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+    .contact-detail-value {
+      font-size: 0.95rem;
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .contact-detail-value a:hover { color: var(--brown); }
+    .hours-grid {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.4rem 1.5rem;
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
+    }
+    .hours-day { color: var(--text-light); }
+    .hours-time { color: var(--text); font-weight: 500; }
+    .map-container {
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      height: 320px;
+    }
+    .map-container iframe {
+      width: 100%; height: 100%;
+      border: none;
+    }
+    .contact-form { margin-top: 2rem; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-group.full { grid-column: span 2; }
+    .form-group label {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      padding: 0.8rem 1rem;
+      border-radius: 6px;
+      border: 1.5px solid var(--sand);
+      background: white;
+      font-family: var(--body-font);
+      font-size: 0.9rem;
+      color: var(--text);
+      outline: none;
+      transition: var(--transition);
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--tan);
+      box-shadow: 0 0 0 3px rgba(201,169,122,0.15);
+    }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--espresso);
+      padding: 4rem 0 2rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+    .footer-brand .logo-main {
+      font-family: var(--heading-font);
+      font-size: 1.8rem;
+      font-style: italic;
+      color: var(--cream);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+    .footer-brand .logo-sub {
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--tan);
+      font-weight: 500;
+      display: block;
+      margin-bottom: 1rem;
+    }
+    .footer-brand p {
+      font-size: 0.82rem;
+      color: rgba(250,246,240,0.5);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+    .social-links {
+      display: flex;
+      gap: 0.75rem;
+    }
+    .social-link {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(250,246,240,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(250,246,240,0.6);
+      font-size: 0.85rem;
+      transition: var(--transition);
+    }
+    .social-link:hover {
+      background: var(--tan);
+      border-color: var(--tan);
+      color: white;
+      transform: translateY(-2px);
+    }
+    .footer-col h4 {
+      font-family: var(--body-font);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--tan);
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-col ul li a {
+      font-size: 0.85rem;
+      color: rgba(250,246,240,0.5);
+      transition: var(--transition);
+    }
+    .footer-col ul li a:hover { color: var(--sand); padding-left: 4px; }
+    .footer-bottom {
+      padding-top: 2rem;
+      border-top: 1px solid rgba(250,246,240,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-bottom p {
+      font-size: 0.78rem;
+      color: rgba(250,246,240,0.3);
+    }
+    .footer-bottom p a:hover { color: var(--tan); }
+
+    /* ── PAGE SECTIONS (hidden by default) ── */
+    .page-section { display: none; }
+    .page-section.active { display: block; }
+
+    /* ── ANIMATIONS ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .fade-in-delay-1 { transition-delay: 0.1s; }
+    .fade-in-delay-2 { transition-delay: 0.2s; }
+    .fade-in-delay-3 { transition-delay: 0.3s; }
+
+    /* ── MOBILE NAV ── */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(255,253,249,0.98);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: var(--heading-font);
+      font-size: 2rem;
+      color: var(--dark-brown);
+      font-style: italic;
+    }
+    .mobile-close {
+      position: absolute;
+      top: 1.5rem; right: 1.5rem;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--dark-brown);
+      cursor: pointer;
+    }
+
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .about-images { height: 380px; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 768px) {
+      section { padding: 4rem 0; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero-stats { display: none; }
+      .about-features { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-group.full { grid-column: span 1; }
+      .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .gallery-grid { grid-template-columns: repeat(2,1fr); }
+      .gallery-item.tall { grid-row: span 1; }
+      .gallery-item.wide { grid-column: span 1; }
+    }
+    @media (max-width: 480px) {
+      .hero-btns { flex-direction: column; }
+      .hero-btns .btn { justify-content: center; }
+    }
+
+    /* ── FLEUR DE LIS DECORATION ── */
+    .fleur {
+      display: inline-block;
+      font-size: 1.2rem;
+      color: var(--tan);
+      opacity: 0.6;
+    }
+
+    /* Floating cart button */
+    .cart-float {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 500;
+      background: var(--dark-brown);
+      color: var(--cream);
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .cart-float:hover {
+      background: var(--espresso);
+      transform: scale(1.1);
+    }
+    .cart-badge {
+      position: absolute;
+      top: -4px; right: -4px;
+      background: var(--gold);
+      color: white;
+      font-size: 0.6rem;
+      font-weight: 700;
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="container nav-inner">
+    <a href="#" class="nav-logo" onclick="showPage('home')">
+      <span class="logo-main">La Cigogne</span>
+      <span class="logo-sub">Patisserie & Café · Toronto</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#" onclick="showPage('home');return false;">Home</a></li>
+      <li><a href="#" onclick="showPage('menu');return false;">Menu</a></li>
+      <li><a href="#" onclick="showPage('about');return false;">Our Story</a></li>
+      <li><a href="#" onclick="scrollToSection('reviews');showPage('home');return false;">Reviews</a></li>
+      <li><a href="#" onclick="showPage('contact');return false;">Contact</a></li>
+    </ul>
+    <div class="hamburger" onclick="document.querySelector('.mobile-menu').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu">
+  <button class="mobile-close" onclick="this.parentElement.classList.remove('open')">✕</button>
+  <a href="#" onclick="showPage('home');this.closest('.mobile-menu').classList.remove('open');return false;">Home</a>
+  <a href="#" onclick="showPage('menu');this.closest('.mobile-menu').classList.remove('open');return false;">Menu</a>
+  <a href="#" onclick="showPage('about');this.closest('.mobile-menu').classList.remove('open');return false;">Our Story</a>
+  <a href="#" onclick="showPage('home');scrollToSection('reviews');this.closest('.mobile-menu').classList.remove('open');return false;">Reviews</a>
+  <a href="#" onclick="showPage('contact');this.closest('.mobile-menu').classList.remove('open');return false;">Contact</a>
+</div>
+
+<!-- FLOATING CART -->
+<div class="cart-float" id="cartFloat">
+  <i class="fa-solid fa-basket-shopping"></i>
+  <div class="cart-badge">0</div>
+</div>
+
+<!-- ===================== HOME PAGE ===================== -->
+<div id="page-home" class="page-section active">
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <i class="fa-solid fa-star"></i>
+          <span>Authentic French Patisserie · Est. Toronto</span>
+        </div>
+        <h1 class="hero-title">
+          <em>Authentic</em> French<br/>Pastries in the<br/>Heart of Toronto
+        </h1>
+        <p class="hero-desc">
+          Handcrafted with love, tradition, and the finest ingredients — brought to you fresh every morning from our Toronto kitchen.
+        </p>
+        <div class="hero-btns">
+          <button class="btn btn-gold" onclick="showPage('menu')">
+            <i class="fa-solid fa-book-open"></i> View Menu
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="stat-num">4.4★</span>
+        <span class="stat-label">Rating</span>
+      </div>
+      <div class="hero-stat">
+        <span class="stat-num">800+</span>
+        <span class="stat-label">Reviews</span>
+      </div>
+      <div class="hero-stat">
+        <span class="stat-num">7:30</span>
+        <span class="stat-label">Opens Daily</span>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-section">
+    <div class="marquee-track">
+      <div class="marquee-item"><i class="fa-solid fa-croissant"></i><span>Fresh Croissants Daily</span></div>
+      <div class="marquee-item"><i class="fa-solid fa-star"></i><span>4.4 Stars · 800+ Reviews</span></div>
+      <div class="marquee-item"><i class="fa-solid fa-leaf"></i><span>All-Natural Ingredients</span></div>
+      <div class="marquee-item"><i class="fa-solid fa-truck"></i><span>Delivery Available</span></div>
+      <div class="marquee-item"><i class="fa-solid fa-mug-hot"></i><span>Café & Dine-in</span></div>
+      <div class="marquee-item"><i class="fa-solid fa-location-dot"></i><span>1419 Danforth Ave, Toronto</span></div>
+      <div class="marquee-item"><i class="fa-solid fa-clock"></i><span>Open Daily from 7:30 AM</span></div>
+      <div class="marquee-item"><i class="fa-solid fa-croissant"></i><span>Fresh Croissants Daily</span></div>
+      <div class="marquee-item"><i class="fa-solid fa-star"></i><span>4.4 Stars · 800+ Reviews</span></div>
+      <div class="marquee-item"><i class="fa-solid fa-leaf"></i><span>All-Natural Ingredients</span></div>
+      <div class="marquee-item"><i class="fa-solid fa-truck"></i><span>Delivery Available</span></div>
+      <div class="marquee-item"><i class="fa-solid fa-mug-hot"></i><span>Café & Dine-in</span></div>
+      <div class="marquee-item"><i class="fa-solid fa-location-dot"></i><span>1419 Danforth Ave, Toronto</span></div>
+      <div class="marquee-item"><i class="fa-solid fa-clock"></i><span>Open Daily from 7:30 AM</span></div>
+    </div>
+  </div>
+
+  <!-- ABOUT PREVIEW -->
+  <section id="about-preview">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-images fade-in">
+          <img src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?w=700&q=80" alt="Bakery interior" class="about-img-main"/>
+          <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=500&q=80" alt="Fresh bread" class="about-img-sec"/>
+          <div class="about-badge-float">
+            <span>15+</span>
+            <span>Years of Craft</span>
+          </div>
+        </div>
+        <div class="about-text fade-in fade-in-delay-1">
+          <span class="section-label">✦ Notre Histoire</span>
+          <h2>A Taste of Paris,<br/>Right Here in Toronto</h2>
+          <div class="divider left"></div>
+          <p>Born from a deep love for French tradition and the warmth of Parisian street cafés, La Cigogne brings the soul of a Parisian pâtisserie to the heart of the Danforth.</p>
+          <p>Every croissant, tart, and crêpe is prepared each morning by our skilled bakers using time-honoured techniques and the finest ingredients — no shortcuts, no compromise.</p>
+          <div class="about-features">
+            <div class="feature-item"><div class="feature-icon"><i class="fa-solid fa-wheat-awn"></i></div> Fresh Daily Baking</div>
+            <div class="feature-item"><div class="feature-icon"><i class="fa-solid fa-leaf"></i></div> Natural Ingredients</div>
+            <div class="feature-item"><div class="feature-icon"><i class="fa-solid fa-chair"></i></div> Outdoor Seating</div>
+            <div class="feature-item"><div class="feature-icon"><i class="fa-solid fa-truck"></i></div> Delivery & Takeout</div>
+          </div>
+          <button class="btn btn-primary" onclick="showPage('about')">Our Full Story</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED ITEMS -->
+  <section id="featured">
+    <div class="container">
+      <div class="featured-header fade-in">
+        <span class="section-label">✦ Menu Highlights</span>
+        <h2>Our Most Loved<br/>Creations</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="featured-tabs">
+        <button class="tab-btn active" onclick="filterItems(this,'all')">All</button>
+        <button class="tab-btn" onclick="filterItems(this,'pastry')">Pastries</button>
+        <button class="tab-btn" onclick="filterItems(this,'crepe')">Crêpes</button>
+        <button class="tab-btn" onclick="filterItems(this,'sandwich')">Sandwiches</button>
+        <button class="tab-btn" onclick="filterItems(this,'beverage')">Beverages</button>
+      </div>
+      <div class="items-grid" id="featuredGrid">
+
+        <div class="item-card fade-in" data-cat="pastry">
+          <div class="item-img-wrap">
+            <img src="https://images.unsplash.com/photo-1530610476181-d83430b64dcd?w=500&q=80" alt="Croissant" class="item-card-img"/>
+            <span class="item-badge">Bestseller</span>
+          </div>
+          <div class="item-body">
+            <div class="item-cat">Pastry</div>
+            <div class="item-name">Beurre Croissant</div>
+            <div class="item-desc">Flaky, buttery layers handcrafted daily. The quintessential French morning ritual.</div>
+            <div class="item-footer">
+              <span class="item-price">$4.50</span>
+              <button class="item-add" onclick="addToCart(this)" title="Add to cart"><i class="fa-solid fa-plus"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="item-card fade-in fade-in-delay-1" data-cat="crepe">
+          <div class="item-img-wrap">
+            <img src="https://images.unsplash.com/photo-1565299543923-37dd37887442?w=500&q=80" alt="Crepe" class="item-card-img"/>
+            <span class="item-badge">Popular</span>
+          </div>
+          <div class="item-body">
+            <div class="item-cat">Crêpe</div>
+            <div class="item-name">Crêpe Suzette</div>
+            <div class="item-desc">Classic orange-butter crêpe with a hint of Grand Marnier, caramelized to perfection.</div>
+            <div class="item-footer">
+              <span class="item-price">$11.00</span>
+              <button class="item-add" onclick="addToCart(this)" title="Add to cart"><i class="fa-solid fa-plus"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="item-card fade-in fade-in-delay-2" data-cat="pastry">
+          <div class="item-img-wrap">
+            <img src="https://images.unsplash.com/photo-1481391319762-47dff72954d9?w=500&q=80" alt="Tart" class="item-card-img"/>
+          </div>
+          <div class="item-body">
+            <div class="item-cat">Pastry</div>
+            <div class="item-name">Tarte aux Fruits</div>
+            <div class="item-desc">Buttery shortcrust pastry filled with vanilla crème pâtissière and seasonal fresh fruits.</div>
+            <div class="item-footer">
+              <span class="item-price">$6.75</span>
+              <button class="item-add" onclick="addToCart(this)" title="Add to cart"><i class="fa-solid fa-plus"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="item-card fade-in" data-cat="sandwich">
+          <div class="item-img-wrap">
+            <img src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?w=500&q=80" alt="Sandwich" class="item-card-img"/>
+          </div>
+          <div class="item-body">
+            <div class="item-cat">Sandwich</div>
+            <div class="item-name">Jambon-Beurre</div>
+            <div class="item-desc">The Paris classic — crusty baguette, French ham, and salted butter. Simple perfection.</div>
+            <div class="item-footer">
+              <span class="item-price">$9.50</span>
+              <button class="item-add" onclick="addToCart(this)" title="Add to cart"><i class="fa-solid fa-plus"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="item-card fade-in fade-in-delay-1" data-cat="crepe">
+          <div class="item-img-wrap">
+            <img src="https://images.unsplash.com/photo-1519676867240-f03562e64548?w=500&q=80" alt="Galette" class="item-card-img"/>
+          </div>
+          <div class="item-body">
+            <div class="item-cat">Crêpe</div>
+            <div class="item-name">Galette Complète</div>
+            <div class="item-desc">Buckwheat galette with emmental cheese, ham, and a farm-fresh runny egg.</div>
+            <div class="item-footer">
+              <span class="item-price">$13.50</span>
+              <button class="item-add" onclick="addToCart(this)" title="Add to cart"><i class="fa-solid fa-plus"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="item-card fade-in fade-in-delay-2" data-cat="beverage">
+          <div class="item-img-wrap">
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500&q=80" alt="Coffee" class="item-card-img"/>
+            <span class="item-badge">New</span>
+          </div>
+          <div class="item-body">
+            <div class="item-cat">Beverage</div>
+            <div class="item-name">Café au Lait</div>
+            <div class="item-desc">Bold French roast espresso with warm steamed whole milk — the perfect morning companion.</div>
+            <div class="item-footer">
+              <span class="item-price">$5.00</span>
+              <button class="item-add" onclick="addToCart(this)" title="Add to cart"><i class="fa-solid fa-plus"></i></button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div style="text-align:center;margin-top:3rem;">
+        <button class="btn btn-primary" onclick="showPage('menu')">
+          <i class="fa-solid fa-list"></i> View Full Menu
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="container">
+      <div class="gallery-header fade-in">
+        <span class="section-label">✦ Galerie</span>
+        <h2>A Feast for the Eyes</h2>
+        <div class="divider"></div>
+        <p>Step inside the world of La Cigogne — where every corner inspires and every creation delights.</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item tall">
+          <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&q=80" alt="Pastry display"/>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&q=80" alt="Coffee art"/>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1586985289688-ca3cf47d3e6e?w=400&q=80" alt="Macarons"/>
+        </div>
+        <div class="gallery-item tall">
+          <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=400&q=80" alt="Café interior"/>
+        </div>
+        <div class="gallery-item wide">
+          <img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=800&q=80" alt="Bakery spread"/>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1600803907087-f56d462fd26b?w=400&q=80" alt="Croissant"/>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1574085733277-851d9d856a3a?w=400&q=80" alt="Tart"/>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews">
+    <div class="container">
+      <div class="reviews-header fade-in">
+        <span class="section-label">✦ Avis Clients</span>
+        <h2>What Our Guests Are Saying</h2>
+        <div class="divider"></div>
+        <div class="rating-display">
+          <div class="stars">★★★★½</div>
+          <span class="rating-text">4.4</span>
+          <span class="rating-count">out of 5 · 800+ reviews</span>
+        </div>
+      </div>
+      <div class="reviews-grid">
+
+        <div class="review-card fade-in">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Absolute heaven on Danforth! The croissants are flaky and buttery perfection — I now refuse to eat any other croissant in Toronto. The café au lait is divine too. My Sunday ritual!"</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">S</div>
+            <div>
+              <div class="reviewer-name">Sophie M.</div>
+              <div class="reviewer-date">Google Review · March 2025</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card fade-in fade-in-delay-1">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"A true slice of Paris in Toronto. The Galette Complète is hands-down the best I've had outside of France. The staff are warm and welcoming, and the outdoor seating is lovely in summer."</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">J</div>
+            <div>
+              <div class="reviewer-name">James P.</div>
+              <div class="reviewer-date">Google Review · January 2025</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card fade-in fade-in-delay-2">
+          <div class="review-stars">★★★★☆</div>
+          <p class="review-text">"The Tarte aux Fruits was gorgeous — both to look at and eat. Fresh, vibrant, and the pastry crust was exceptional. Delivery was prompt and everything arrived perfectly. Will definitely re-order!"</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">A</div>
+            <div>
+              <div class="reviewer-name">Amanda R.</div>
+              <div class="reviewer-date">Google Review · February 2025</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card fade-in">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"I've been coming here for years and the quality never drops. The Crêpe Suzette is theatrical and delicious, the bread is always fresh. This place has a special place in my heart — and stomach!"</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">L</div>
+            <div>
+              <div class="reviewer-name">Lena B.</div>
+              <div class="reviewer-date">Google Review · December 2024</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card fade-in fade-in-delay-1">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Came in on a rainy Tuesday morning and it was the perfect antidote. Warm, cosy, the smell of fresh pastries everywhere. The pain au chocolat was just unreal. Highly, highly recommend."</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">T</div>
+            <div>
+              <div class="reviewer-name">Tom W.</div>
+              <div class="reviewer-date">Google Review · November 2024</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card fade-in fade-in-delay-2">
+          <div class="review-stars">★★★★☆</div>
+          <p class="review-text">"Ordered a full breakfast spread for our office and everyone was blown away. The quiche lorraine was deeply savoury and satisfying. The team was so helpful with our large order. Merci beaucoup!"</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">M</div>
+            <div>
+              <div class="reviewer-name">Marie-Claire O.</div>
+              <div class="reviewer-date">Google Review · October 2024</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION SNIPPET -->
+  <section id="location-snippet" style="background:var(--cream);padding:4rem 0;">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;" class="fade-in">
+        <div>
+          <span class="section-label">✦ Trouvez-nous</span>
+          <h2 style="color:var(--dark-brown)">Visit Us on<br/>the Danforth</h2>
+          <div class="divider left"></div>
+          <div class="contact-detail" style="margin-top:2rem;">
+            <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div class="contact-detail-text">
+              <div class="contact-detail-label">Address</div>
+              <div class="contact-detail-value">1419 Danforth Ave<br/>Toronto, ON M4J 4R1</div>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+            <div class="contact-detail-text">
+              <div class="contact-detail-label">Phone</div>
+              <div class="contact-detail-value"><a href="tel:+14164662345">(416) 466-2345</a></div>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-icon"><i class="fa-solid fa-clock"></i></div>
+            <div class="contact-detail-text">
+              <div class="contact-detail-label">Hours</div>
+              <div class="contact-detail-value">
+                <div class="hours-grid">
+                  <span class="hours-day">Mon–Fri</span><span class="hours-time">7:30 AM – 6:00 PM</span>
+                  <span class="hours-day">Sat–Sun</span><span class="hours-time">7:30 AM – 5:00 PM</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="showPage('contact')" style="margin-top:1rem;">
+            <i class="fa-solid fa-map"></i> Get Directions
+          </button>
+        </div>
+        <div class="map-container">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2886.2!2d-79.33!3d43.68!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89d4cb7c5a13e2a7%3A0x1e7a4f0b7c5a13e2!2s1419+Danforth+Ave%2C+Toronto%2C+ON+M4J+4R1!5e0!3m2!1sen!2sca!4v1610000000000" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /page-home -->
+
+
+<!-- ===================== MENU PAGE ===================== -->
+<div id="page-menu" class="page-section">
+  <div style="background:var(--espresso);padding:8rem 0 4rem;text-align:center;">
+    <div class="container">
+      <span class="section-label" style="color:var(--tan);">✦ Notre Menu</span>
+      <h1 style="color:var(--cream);font-size:clamp(2.5rem,5vw,4rem);">Our Menu</h1>
+      <div class="divider"></div>
+      <p style="color:rgba(250,246,240,0.7);max-width:500px;margin:0 auto;">All items prepared fresh daily using traditional French techniques and the finest seasonal ingredients.</p>
+    </div>
+  </div>
+
+  <section id="menu" style="background:var(--cream);">
+    <div class="container">
+
+      <!-- PASTRIES -->
+      <div class="menu-category fade-in">
+        <h3 class="menu-category-title"><i class="fa-solid fa-cookie-bite"></i> Viennoiseries & Pâtisseries</h3>
+        <div class="menu-items-list">
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <div class="menu-item-name">Croissant au Beurre <span class="bestseller">Bestseller</span></div>
+              <div class="menu-item-desc">Classic laminated butter croissant, golden and impossibly flaky</div>
+            </div>
+            <div class="menu-item-price">$4.50</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <div class="menu-item-name">Pain au Chocolat</div>
+              <div class="menu-item-desc">Two dark chocolate batons wrapped in buttery pastry dough</div>
+            </div>
+            <div class="menu-item-price">$5.00</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <div class="menu-item-name">Tarte aux Fruits Rouges</div>
+              <div class="menu-item-desc">Shortcrust tart, vanilla pastry cream, fresh seasonal berries</div>
+            </div>
+            <div class="menu-item-price">$6.75</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <div class="menu-item-name">Éclair au Café <span class="bestseller">Popular</span></div>
+              <div class="menu-item-desc">Choux pastry filled with coffee crème pâtissière, coffee glaze</div>
+            </div>
+            <div class="menu-item-price">$5.50</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <div class="menu-item-name">Mille-Feuille</div>
+              <div class="menu-item-desc">Three layers of flaky puff pastry, rich vanilla custard, fondant icing</div>
+            </div>
+            <div class="menu-item-price">$7.00</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <div class="menu-item-name">Macaron (6 pack)</div>
+              <div class="menu-item-desc">Assorted French macarons — pistachio, raspberry, salted caramel, and more</div>
+            </div>
+            <div class="menu-item-price">$14.00</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <div class="menu-item-name">Kouign-Amann</div>
+              <div class="menu-item-desc">Breton caramelized butter cake — crispy outside, soft and rich inside</div>
+            </div>
+            <div class="menu-item-price">$5.75</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <div class="menu-item-name">Financier aux Amandes</div>
+              <div class="menu-item-desc">Golden almond financier cake, moist with brown butter and sea salt</div>
+            </div>
+            <div class="menu-item-price">$3.50</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CREPES -->
+      <div class="menu-category fade-in">
+        <h3 class="menu-category-title"><i class="fa-solid fa-circle-dot"></i> Crêpes & Galettes</h3>
+        <div class="menu-items-list">
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <div class="menu-item-name">Crêpe Suzette <span class="bestseller">Signature</span></div>
+              <div class="menu-item-desc">Orange butter sauce, flambéed with Grand Marnier</div>
+            </div>
+            <div class="menu-item-price">$11.00</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <div class="menu-item-name">Crêpe Nutella & Banane</div>
+              <div class="menu-item-desc">Sweet crêpe with Nutella, fresh banana slices, and powdered sugar</div>
+            </div>
+            <div class="menu-item-price">$10.00</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <div class="menu-item-name">Galette Complète <span class="bestseller">Popular</span></div>
+              <div class="menu-item-desc">Buckwheat galette with emmental, ham, and runny egg</div>
+            </div>
+            <div class="menu-item-price">$13.50</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <div class="menu-item-name">Galette Chèvre & Épinards</div>
+              <div class="menu-item-desc">Buckwheat crêpe with fresh goat cheese, baby spinach, walnuts</div>
+            </div>
+            <div class="menu-item-price">$14.00</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <div class="menu-item-name">Crêpe Citron & Sucre</div>
+              <div class="menu-item-desc">The classic — thin crêpe with fresh lemon juice and cane sugar</div>
+            </div>
+            <div class="menu-item-price">$8.50</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUICHES -->
+      <div class="menu-category fade-in">
+        <h3 class="menu-category-title"><i class="fa-solid fa-sun"></i> Quiches & Savoury Tarts</h3>
+        <div class="menu-items-list">
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <div class="menu-item-name">Quiche Lorraine <span class="bestseller">Bestseller</span></div>
+              <div class="menu-item-desc">Classic Alsatian quiche with smoked lardons and Gruyère</div>
+            </div>
+            <div class="menu-item-price">$9.00</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <div class="menu-item-name">Quiche Épinards & Feta</div>
+              <div class="menu-item-desc">Wilted spinach, creamy feta, and nutmeg in a flaky shortcrust</div>
+            </div>
+            <div class="menu-item-price">$9.50</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <div class="menu-item-name">Tarte Flambée (Alsatian)</div>
+              <div class="menu-item-desc">Thin-crust tart with fromage blanc, onions, and lardons</div>
+            </div>
+            <div class="menu-item-price">$12.00</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SANDWICHES -->
+      <div class="menu-category fade-in">
+        <h3 class="menu-category-title"><i class="fa-solid fa-bread-slice"></i> Sandwichs & Tartines</h3>
+        <div class="menu-items-list">
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <div class="menu-item-name">Jambon-Beurre <span class="bestseller">Classic</span></div>
+              <div class="menu-item-desc">French baguette, jambon de Paris, salted French butter</div>
+            </div>
+            <div class="menu-item-price">$9.50</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <div class="menu-item-name">Saumon Fumé</div>
+              <div class="menu-item-desc">Smoked salmon, cream cheese, capers, dill on sourdough</div>
+            </div>
+            <div class="menu-item-price">$12.50</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <div class="menu-item-name">Tartine Avocat & Radis</div>
+              <div class="menu-item-desc">Open-face country bread, smashed avocado, radish, microgreens</div>
+            </div>
+            <div class="menu-item-price">$11.00</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <div class="menu-item-name">Croque-Monsieur</div>
+              <div class="menu-item-desc">Grilled ham and Gruyère toastie with béchamel, baked golden</div>
+            </div>
+            <div class="menu-item-price">$10.50</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BEVERAGES -->
+      <div class="menu-category fade-in">
+        <h3 class="menu-category-title"><i class="fa-solid fa-mug-hot"></i> Boissons</h3>
+        <div class="menu-items-list">
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <div class="menu-item-name">Espresso</div>
+              <div class="menu-item-desc">Double shot of our house dark roast</div>
+            </div>
+            <div class="menu-item-price">$3.50</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <div class="menu-item-name">Café au Lait <span class="bestseller">Popular</span></div>
+              <div class="menu-item-desc">Espresso with warm steamed whole milk</div>
+            </div>
+            <div class="menu-item-price">$5.00</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <div class="menu-item-name">Chocolat Chaud</div>
+              <div class="menu-item-desc">Rich Belgian hot chocolate with steamed milk and cream</div>
+            </div>
+            <div class="menu-item-price">$5.50</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <div class="menu-item-name">Thé à la Menthe</div>
+              <div class="menu-item-desc">Fresh mint tea, served hot or iced</div>
+            </div>
+            <div class="menu-item-price">$4.00</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <div class="menu-item-name">Limonade Maison</div>
+              <div class="menu-item-desc">Housemade lemonade with fresh mint, still or sparkling</div>
+            </div>
+            <div class="menu-item-price">$4.50</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <div class="menu-item-name">Jus d'Orange Pressé</div>
+              <div class="menu-item-desc">Freshly squeezed orange juice</div>
+            </div>
+            <div class="menu-item-price">$5.00</div>
+          </div>
+        </div>
+      </div>
+
+
+    </div>
+  </section>
+</div><!-- /page-menu -->
+
+
+<!-- ===================== ABOUT PAGE ===================== -->
+<div id="page-about" class="page-section">
+  <div style="background:var(--espresso);padding:8rem 0 4rem;text-align:center;">
+    <div class="container">
+      <span class="section-label" style="color:var(--tan);">✦ Notre Histoire</span>
+      <h1 style="color:var(--cream);font-size:clamp(2.5rem,5vw,4rem);">Our Story</h1>
+      <div class="divider"></div>
+    </div>
+  </div>
+
+  <section style="background:var(--cream);padding:6rem 0;">
+    <div class="container">
+      <div style="max-width:760px;margin:0 auto;" class="fade-in">
+        <h2 style="color:var(--dark-brown);margin-bottom:1.5rem;text-align:center;">Born from Passion,<br/>Rooted in Tradition</h2>
+        <div class="divider"></div>
+        <br/>
+        <p style="margin-bottom:1.5rem;font-size:1.05rem;">La Cigogne — the stork, a symbol of luck and renewal in Alsace — was founded with a simple dream: to bring the warmth, beauty, and craft of a true French pâtisserie to the neighbourhood of Danforth, Toronto.</p>
+        <p style="margin-bottom:1.5rem;">Our founder spent years in Paris and Alsace studying the art of French baking — from the precise lamination of a croissant dough to the delicate tempering of chocolate for éclairs. When she returned to Toronto, she brought not just recipes, but a philosophy: that baking is an act of love, and every guest deserves to taste that love in every bite.</p>
+        <p style="margin-bottom:1.5rem;">Every single morning, before the sun rises, our bakers arrive to begin the day's production. Croissants are laminated by hand. Tarts are assembled with seasonal fruit. Galettes are made to order on hot cast-iron crêpe pans. Nothing is frozen. Nothing is rushed.</p>
+
+        <div style="background:var(--beige);border-left:4px solid var(--tan);padding:2rem;border-radius:0 8px 8px 0;margin:2.5rem 0;">
+          <p style="font-family:var(--heading-font);font-size:1.4rem;font-style:italic;color:var(--dark-brown);margin:0;line-height:1.5;">"We believe a great pastry should stop you in your tracks. It should make you close your eyes, just for a moment, and feel like you're sitting in a café on Rue de Rivoli."</p>
+          <p style="margin-top:0.75rem;font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--tan);">— The La Cigogne Team</p>
+        </div>
+
+        <p style="margin-bottom:1.5rem;">Our café space is designed as an extension of our pastry philosophy: relaxed, beautiful, and deeply human. The outdoor terrace, the mismatched vintage chairs, the smell of fresh coffee — it all comes together to create a place where you can slow down, breathe, and savour.</p>
+        <p>We are proud to serve the Danforth community and beyond — whether you come in for a morning espresso, a lazy Sunday brunch, or an order for your office. La Cigogne is yours.</p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2rem;margin-top:5rem;" class="fade-in">
+        <div style="text-align:center;padding:2rem;background:white;border-radius:8px;box-shadow:var(--shadow-sm);">
+          <div style="font-size:2.5rem;color:var(--tan);margin-bottom:1rem;"><i class="fa-solid fa-wheat-awn"></i></div>
+          <h3 style="font-size:1.1rem;color:var(--dark-brown);margin-bottom:0.5rem;">Fresh Daily</h3>
+          <p style="font-size:0.82rem;">Everything baked from scratch every morning — never frozen, never compromised.</p>
+        </div>
+        <div style="text-align:center;padding:2rem;background:white;border-radius:8px;box-shadow:var(--shadow-sm);">
+          <div style="font-size:2.5rem;color:var(--tan);margin-bottom:1rem;"><i class="fa-solid fa-leaf"></i></div>
+          <h3 style="font-size:1.1rem;color:var(--dark-brown);margin-bottom:0.5rem;">Seasonal & Local</h3>
+          <p style="font-size:0.82rem;">We source seasonal fruits and local dairy to keep our menu vibrant and fresh.</p>
+        </div>
+        <div style="text-align:center;padding:2rem;background:white;border-radius:8px;box-shadow:var(--shadow-sm);">
+          <div style="font-size:2.5rem;color:var(--tan);margin-bottom:1rem;"><i class="fa-solid fa-heart"></i></div>
+          <h3 style="font-size:1.1rem;color:var(--dark-brown);margin-bottom:0.5rem;">Made with Love</h3>
+          <p style="font-size:0.82rem;">Every item is handcrafted with care — baking is our art form and our passion.</p>
+        </div>
+        <div style="text-align:center;padding:2rem;background:white;border-radius:8px;box-shadow:var(--shadow-sm);">
+          <div style="font-size:2.5rem;color:var(--tan);margin-bottom:1rem;"><i class="fa-solid fa-globe"></i></div>
+          <h3 style="font-size:1.1rem;color:var(--dark-brown);margin-bottom:0.5rem;">Authentically French</h3>
+          <p style="font-size:0.82rem;">Rooted in French tradition, with techniques passed down through generations.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- /page-about -->
+
+
+<!-- ===================== CONTACT PAGE ===================== -->
+<div id="page-contact" class="page-section">
+  <div style="background:var(--espresso);padding:8rem 0 4rem;text-align:center;">
+    <div class="container">
+      <span class="section-label" style="color:var(--tan);">✦ Contactez-nous</span>
+      <h1 style="color:var(--cream);font-size:clamp(2.5rem,5vw,4rem);">Find & Contact Us</h1>
+      <div class="divider"></div>
+    </div>
+  </div>
+
+  <section id="contact" style="background:var(--cream);">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info fade-in">
+          <h2 style="color:var(--dark-brown);">We'd Love to<br/>Hear From You</h2>
+          <div class="divider left"></div>
+
+          <div class="contact-detail">
+            <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div class="contact-detail-text">
+              <div class="contact-detail-label">Our Location</div>
+              <div class="contact-detail-value">1419 Danforth Ave<br/>Toronto, ON M4J 4R1</div>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+            <div class="contact-detail-text">
+              <div class="contact-detail-label">Phone</div>
+              <div class="contact-detail-value"><a href="tel:+14164662345">(416) 466-2345</a></div>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+            <div class="contact-detail-text">
+              <div class="contact-detail-label">Email</div>
+              <div class="contact-detail-value"><a href="mailto:hello@patisserielacigogne.com">hello@patisserielacigogne.com</a></div>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-icon"><i class="fa-solid fa-clock"></i></div>
+            <div class="contact-detail-text">
+              <div class="contact-detail-label">Hours</div>
+              <div class="contact-detail-value">
+                <div class="hours-grid">
+                  <span class="hours-day">Mon – Fri</span><span class="hours-time">7:30 AM – 6:00 PM</span>
+                  <span class="hours-day">Saturday</span><span class="hours-time">7:30 AM – 5:00 PM</span>
+                  <span class="hours-day">Sunday</span><span class="hours-time">8:00 AM – 4:00 PM</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="map-container" style="margin-top:2rem;">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2886.2!2d-79.33!3d43.68!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89d4cb7c5a13e2a7%3A0x1e7a4f0b7c5a13e2!2s1419+Danforth+Ave%2C+Toronto%2C+ON+M4J+4R1!5e0!3m2!1sen!2sca!4v1610000000000" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+
+        <div class="fade-in fade-in-delay-1">
+          <div style="background:white;padding:2.5rem;border-radius:8px;box-shadow:var(--shadow-sm);">
+            <h3 style="color:var(--dark-brown);margin-bottom:0.5rem;">Send Us a Message</h3>
+            <p style="font-size:0.85rem;margin-bottom:2rem;">Questions, catering enquiries, or just want to say bonjour? We'd love to hear from you.</p>
+            <form onsubmit="handleContact(event)">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>First Name</label>
+                  <input type="text" placeholder="Sophie" required/>
+                </div>
+                <div class="form-group">
+                  <label>Last Name</label>
+                  <input type="text" placeholder="Dupont" required/>
+                </div>
+                <div class="form-group">
+                  <label>Email</label>
+                  <input type="email" placeholder="hello@email.com" required/>
+                </div>
+                <div class="form-group">
+                  <label>Phone</label>
+                  <input type="tel" placeholder="(416) 000-0000"/>
+                </div>
+                <div class="form-group full">
+                  <label>Subject</label>
+                  <select>
+                    <option>General Enquiry</option>
+                    <option>Catering & Events</option>
+                    <option>Order Issue</option>
+                    <option>Feedback</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <div class="form-group full">
+                  <label>Message</label>
+                  <textarea placeholder="Tell us how we can help..."></textarea>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
+                <i class="fa-solid fa-paper-plane"></i> Send Message
+              </button>
+            </form>
+          </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- /page-contact -->
+
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo-main">La Cigogne</span>
+        <span class="logo-sub">Patisserie & Café · Toronto</span>
+        <p>Bringing the warmth and craft of authentic French baking to the heart of the Danforth, one croissant at a time.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-link" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="social-link" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="#" class="social-link" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#" onclick="showPage('home');return false;">Home</a></li>
+          <li><a href="#" onclick="showPage('menu');return false;">Our Menu</a></li>
+          <li><a href="#" onclick="showPage('about');return false;">Our Story</a></li>
+          <li><a href="#" onclick="showPage('contact');return false;">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Menu</h4>
+        <ul>
+          <li><a href="#" onclick="showPage('menu');return false;">Pastries</a></li>
+          <li><a href="#" onclick="showPage('menu');return false;">Crêpes</a></li>
+          <li><a href="#" onclick="showPage('menu');return false;">Quiches</a></li>
+          <li><a href="#" onclick="showPage('menu');return false;">Sandwiches</a></li>
+          <li><a href="#" onclick="showPage('menu');return false;">Beverages</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Visit Us</h4>
+        <ul>
+          <li><a href="#">1419 Danforth Ave</a></li>
+          <li><a href="#">Toronto, ON M4J 4R1</a></li>
+          <li><a href="tel:+14164662345">(416) 466-2345</a></li>
+          <li><a href="#">Mon–Fri: 7:30AM – 6PM</a></li>
+          <li><a href="#">Sat–Sun: 7:30AM – 5PM</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Patisserie La Cigogne. All rights reserved. · <a href="#">Privacy Policy</a> · <a href="#">Terms</a></p>
+      <p>Made with <span style="color:var(--rose);">♥</span> in Toronto · <a href="https://patisserielacigogne.com" target="_blank">patisserielacigogne.com</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ── NAVBAR SCROLL ──
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // ── PAGE NAVIGATION ──
+  function showPage(page) {
+    document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+    document.getElementById('page-' + page).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    initFadeIn();
+  }
+
+  // ── SCROLL TO SECTION ──
+  function scrollToSection(id) {
+    setTimeout(() => {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }, 300);
+  }
+
+  // ── FADE IN OBSERVER ──
+  function initFadeIn() {
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fade-in:not(.visible)').forEach(el => obs.observe(el));
+  }
+  document.addEventListener('DOMContentLoaded', initFadeIn);
+  window.addEventListener('load', initFadeIn);
+
+  // ── FEATURED TABS FILTER ──
+  function filterItems(btn, cat) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('#featuredGrid .item-card').forEach(card => {
+      card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'block' : 'none';
+    });
+  }
+
+  // ── CART ──
+  let cartCount = 0;
+  function addToCart(btn) {
+    cartCount++;
+    document.querySelector('.cart-badge').textContent = cartCount;
+    btn.style.background = 'var(--gold)';
+    btn.style.color = 'white';
+    setTimeout(() => {
+      btn.style.background = '';
+      btn.style.color = '';
+    }, 600);
+    // Mini toast
+    const toast = document.createElement('div');
+    toast.textContent = '✓ Added to cart';
+    toast.style.cssText = 'position:fixed;bottom:5rem;right:2rem;background:var(--dark-brown);color:var(--cream);padding:0.6rem 1.2rem;border-radius:50px;font-size:0.8rem;z-index:9999;animation:fadeToast 2s forwards;';
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 2000);
+  }
+
+  // ── FORMS ──
+  function handleContact(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type="submit"]');
+    btn.innerHTML = '<i class="fa-solid fa-check"></i> Message Sent!';
+    btn.style.background = 'var(--sage)';
+    setTimeout(() => {
+      btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Send Message';
+      btn.style.background = '';
+      e.target.reset();
+    }, 3000);
+  }
+
+  // Toast animation
+  const style = document.createElement('style');
+  style.textContent = '@keyframes fadeToast { 0%{opacity:0;transform:translateY(10px)} 15%{opacity:1;transform:translateY(0)} 80%{opacity:1} 100%{opacity:0} }';
+  document.head.appendChild(style);
+</script>
+</body>
+</html>
